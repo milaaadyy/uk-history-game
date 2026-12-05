@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> UK History & Culture Quiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+--navy: #0a1128;
+
+--card-bg: #111a3a;
+
+--border: #2e3a6b;
+
+--gold: #d4af37;
+
+--gold-hover: #e6c555;
+
+--text: #f8f5e4;
+
+--text-muted: #a0a8c0;
+
+--green: #1e4620;
+
+--green-border: #4caf50;
+
+--red: #4a1a1a;
+
+--red-border: #ef5350;
+
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+
+font-family: 'Inter', sans-serif;
+
+background-color: var(--navy);
+
+background-image: radial-gradient(circle at 10% 20%, rgba(27, 38, 79, 0.8) 0%, transparent 40%),
+
+radial-gradient(circle at 90% 80%, rgba(27, 38, 79, 0.8) 0%, transparent 40%);
+
+color: var(--text);
+
+min-height: 100vh;
+
+display: flex;
+
+justify-content: center;
+
+padding: 20px 16px;
+
+}
+
+.app-container { max-width: 600px; width: 100%; }
+
+header { text-align: center; margin-bottom: 30px; }
+
+header h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); }
+
+header p { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+
+/* Меню */
+
+.menu { display: flex; flex-direction: column; gap: 16px; }
+
+.menu-btn {
+
+background: linear-gradient(145deg, #1b264f, #0f1735);
+
+border: 1px solid var(--border);
+
+border-radius: 16px;
+
+padding: 24px;
+
+text-align: center;
+
+cursor: pointer;
+
+color: var(--text);
+
+transition: all 0.2s;
+
+}
+
+.menu-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+.menu-btn span { font-size: 2rem; display: block; margin-bottom: 10px; }
+
+.menu-btn h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.2rem; }
+
+.menu-btn p { font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; }
+
+/* Игра */
+
+.game-container {
+
+background: var(--card-bg);
+
+border: 1px solid var(--border);
+
+border-radius: 20px;
+
+padding: 20px;
+
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+
+display: none;
+
+}
+
+.game-container.active { display: block; animation: fadeIn 0.3s ease; }
+
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+.btn-small {
+
+background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+
+padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+
+}
+
+.btn-small:hover { border-color: var(--gold); color: var(--gold); }
+
+.score { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+
+.ticket-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px; }
+
+.question-text { font-family: 'Playfair Display', serif; font-size: 1.3rem; line-height: 1.4; margin-bottom: 20px; }
+
+/* Варианты ответов */
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+
+.option-btn {
+
+background: #1b264f; border: 1px solid var(--border); color: var(--text);
+
+padding: 14px 16px; border-radius: 10px; text-align: left; cursor: pointer;
+
+font-size: 0.95rem; transition: all 0.2s;
+
+}
+
+.option-btn:hover { border-color: var(--gold); }
+
+.option-btn.correct { background: var(--green); border-color: var(--green-border); color: #b9f6ca; }
+
+.option-btn.wrong { background: var(--red); border-color: var(--red-border); color: #ffcdd2; }
+
+/* Объяснение */
+
+.explanation {
+
+margin-top: 20px; padding: 16px; background: #0d142e;
+
+border-left: 4px solid var(--gold); border-radius: 8px; display: none;
+
+}
+
+.explanation p { font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px; color: #d0d6e8; }
+
+.btn-next {
+
+background: var(--gold); color: var(--navy); border: none; padding: 10px 20px;
+
+border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 1rem;
+
+}
+
+.btn-next:hover { background: var(--gold-hover); }
+
+/* Карточки */
+
+.flashcard {
+
+background: linear-gradient(145deg, #1b264f, #0f1735);
+
+border: 2px dashed var(--border); border-radius: 16px;
+
+min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+padding: 20px; text-align: center; cursor: pointer; margin-bottom: 20px;
+
+}
+
+.flashcard:hover { border-color: var(--gold); }
+
+.flashcard .hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 15px; text-transform: uppercase; }
+
+.answer-text { font-size: 1rem; line-height: 1.6; color: var(--text); }
+
+.flash-actions { display: flex; gap: 10px; display: none; }
+
+.flash-actions.active { display: flex; }
+
+.btn-flash {
+
+flex: 1; padding: 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 0.95rem;
+
+}
+
+.btn-repeat { background: var(--red); color: #ffcdd2; }
+
+.btn-know { background: var(--green); color: #b9f6ca; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+<header>
+
+<h1> UK History & Culture</h1>
+
+<p>Exam Prep Game • 28 Tickets</p>
+
+</header>
+
+<!-- Главное меню -->
+
+<div id="menu" class="menu">
+
+<div class="menu-btn" onclick="startGame('quiz')">
+
+<span></span>
+
+<h2>Quiz Mode</h2>
+
+<p>Choose from 4 answers. Fast & fun.</p>
+
+</div>
+
+<div class="menu-btn" onclick="startGame('flashcards')">
+
+<span></span>
+
+<h2>Flashcards</h2>
+
+<p>Think first, then reveal. Deep memory.</p>
+
+</div>
+
+</div>
+
+<!-- Экран Игры -->
+
+<div id="game" class="game-container">
+
+<div class="top-bar">
+
+<button class="btn-small" onclick="exitGame()">← Menu</button>
+
+<span id="scoreDisplay" class="score">⭐ Score: 0</span>
+
+<button class="btn-small" onclick="toggleLang()" id="langBtn">RU</button>
+
+</div>
+
+<p class="ticket-label" id="ticketLabel">Ticket #1</p>
+
+<h2 class="question-text" id="questionText">Loading...</h2>
+
+<!-- Блок для тестов (Quiz) -->
+
+<div id="quizOptions" class="options"></div>
+
+<!-- Блок для карточек (Flashcards) -->
+
+<div id="flashcardBox" class="flashcard" onclick="revealFlashcard()" style="display: none;">
+
+<h2 class="question-text" id="flashQuestionText"></h2>
+
+<p class="hint" id="flashHint">Click to reveal</p>
+
+<p class="answer-text" id="flashAnswerText" style="display: none;"></p>
+
+</div>
+
+<div id="flashActions" class="flash-actions">
+
+<button class="btn-flash btn-repeat" onclick="nextFlashcard(false)"> Need to repeat</button>
+
+<button class="btn-flash btn-know" onclick="nextFlashcard(true)">✅ I knew it</button>
+
+</div>
+
+<!-- Блок объяснения (для Quiz) -->
+
+<div id="explanationBox" class="explanation">
+
+<p id="explanationText"></p>
+
+<button class="btn-next" onclick="nextQuestion()">Next Question →</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// База данных (все 34 вопроса)
+
+const questions = [
+
+{ id: 1, ticket: 1, question_en: "In what year did Julius Caesar unsuccessfully try to invade Britain?", question_ru: "В каком году Юлий Цезарь безуспешно пытался вторгнуться в Британию?", options_en: ["43 AD", "55-54 BC", "409 AD", "1066"], options_ru: ["43 г. н.э.", "55-54 г. до н.э.", "409 г. н.э.", "1066 г."], answer_index: 1, explanation_en: "Julius Caesar tried in 55-54 BC but failed. Emperor Claudius succeeded in 43 AD.", explanation_ru: "Юлий Цезарь пытался в 55-54 гг. до н.э., но потерпел неудачу. Император Клавдий добился успеха в 43 г. н.э." },
+
+{ id: 2, ticket: 1, question_en: "Who built a wall to protect Roman territories from the North and West?", question_ru: "Кто построил стену для защиты римских территорий с севера и запада?", options_en: ["Emperor Claudius", "Julius Caesar", "Emperor Hadrian", "King Alfred"], options_ru: ["Император Клавдий", "Юлий Цезарь", "Император Адриан", "Король Альфред"], answer_index: 2, explanation_en: "Emperor Hadrian built Hadrian's Wall.", explanation_ru: "Император Адриан построил Адрианов вал." },
+
+{ id: 3, ticket: 1, question_en: "Which king of Wessex stopped the Danes in 871 and forced them to accept Christianity?", question_ru: "Какой король Уэссекса остановил датчан в 871 году и заставил их принять христианство?", options_en: ["Ethelred", "Alfred the Great", "Edward the Confessor", "Harold Godwinson"], options_ru: ["Этельред", "Альфред Великий", "Эдуард Исповедник", "Гарольд Годвинсон"], answer_index: 1, explanation_en: "Alfred the Great stopped the Danes, created the Danelaw, and built boroughs.", explanation_ru: "Альфред Великий остановил датчан, создал Данелаг и построил боро." },
+
+{ id: 4, ticket: 2, question_en: "Who became the first king of England at the beginning of the 9th century?", question_ru: "Кто стал первым королем Англии в начале IX века?", options_en: ["Offa of Mercia", "Egbert of Wessex", "Edwin of Northumbria", "Alfred the Great"], options_ru: ["Оффа Мерсийский", "Эгберт Уэссекский", "Эдвин Нортумбрийский", "Альфред Великий"], answer_index: 1, explanation_en: "King Egbert of Wessex defeated the Mercians and became the first king of England.", explanation_ru: "Король Эгберт Уэссекский победил мерсийцев и стал первым королем Англии." },
+
+{ id: 5, ticket: 2, question_en: "In what year did the Battle of Hastings take place?", question_ru: "В каком году произошла Битва при Гастингсе?", options_en: ["1066", "1086", "1016", "1042"], options_ru: ["1066", "1086", "1016", "1042"], answer_index: 0, explanation_en: "The Battle of Hastings was in October 1066. William the Conqueror defeated Harold Godwinson.", explanation_ru: "Битва при Гастингсе произошла в октябре 1066 года. Вильгельм Завоеватель победил Гарольда Годвинсона." },
+
+{ id: 6, ticket: 2, question_en: "What was the Doomsday Book created for in 1086?", question_ru: "Для чего была создана Книга Страшного суда в 1086 году?", options_en: ["To list all the churches", "To record who owned which piece of land and how much it was worth", "To write down the laws", "To record the names of all knights"], options_ru: ["Чтобы перечислить все церкви", "Чтобы записать, кому принадлежит каждый участок земли и сколько он стоит", "Чтобы записать законы", "Чтобы записать имена всех рыцарей"], answer_index: 1, explanation_en: "William wanted to know exactly who owned which piece of land and how much it was worth.", explanation_ru: "Вильгельм хотел точно знать, кому принадлежит каждый участок земли и сколько он стоит." },
+
+{ id: 7, ticket: 3, question_en: "Which document forced King John to sign in 1215, limiting his power?", question_ru: "Какой документ заставил короля Иоанна подписать в 1215 году, ограничив его власть?", options_en: ["The Bill of Rights", "Magna Carta", "The Petition of Rights", "The Habeas Corpus Act"], options_ru: ["Билль о правах", "Великая хартия вольностей", "Петиция о правах", "Акт о хабеас корпус"], answer_index: 1, explanation_en: "Magna Carta was the first document that didn't allow the king to decide the fate of his subjects alone.", explanation_ru: "Великая хартия вольностей была первым документом, который не позволял королю единолично решать судьбу своих подданных." },
+
+{ id: 8, ticket: 3, question_en: "Who summoned the Model Parliament in 1295?", question_ru: "Кто созвал Образцовый парламент в 1295 году?", options_en: ["Henry III", "Edward I", "Simon de Montfort", "Richard Lion's Heart"], options_ru: ["Генрих III", "Эдуард I", "Симон де Монфор", "Ричард Львиное Сердце"], answer_index: 1, explanation_en: "Edward I summoned the Model Parliament in 1295 due to financial difficulties.", explanation_ru: "Эдуард I созвал Образцовый парламент в 1295 году из-за финансовых трудностей." },
+
+{ id: 9, ticket: 4, question_en: "What event started the Wars of the Roses in 1455?", question_ru: "Какое событие положило начало Войнам Алой и Белой розы в 1455 году?", options_en: ["The Battle of Bosworth", "The problem of deciding who should become the king after Edward III", "The Hundred Years War", "The signing of Magna Carta"], options_ru: ["Битва при Босворте", "Проблема решения, кто должен стать королем после Эдуарда III", "Столетняя война", "Подписание Великой хартии вольностей"], answer_index: 1, explanation_en: "The wars started because there was a problem with deciding who should become the king after Edward III.", explanation_ru: "Войны начались из-за проблемы решения, кто должен стать королем после Эдуарда III." },
+
+{ id: 10, ticket: 4, question_en: "In what year did Henry VIII pass the Act of Supremacy, making the king the head of the Church of England?", question_ru: "В каком году Генрих VIII принял Акт о супрематии, сделав короля главой Церкви Англии?", options_en: ["1534", "1215", "1066", "1485"], options_ru: ["1534", "1215", "1066", "1485"], answer_index: 0, explanation_en: "In 1534 the Act of Supremacy was passed, declaring the king to be supreme head of the Church of England.", explanation_ru: "В 1534 году был принят Акт о супрематии, объявивший короля верховным главой Церкви Англии." },
+
+{ id: 11, ticket: 5, question_en: "What was the Gunpowder Plot of 1605?", question_ru: "Что такое Пороховой заговор 1605 года?", options_en: ["A plan to explode the king", "A plan to invade France", "A plan to unite England and Scotland", "A plan to start a civil war"], options_ru: ["План взорвать короля", "План вторжения во Францию", "План объединения Англии и Шотландии", "План начала гражданской войны"], answer_index: 0, explanation_en: "The Gunpowder Plot was an attempt by those dissatisfied with James I to explode him.", explanation_ru: "Пороховой заговор был попыткой недовольных Яковом I взорвать его." },
+
+{ id: 12, ticket: 6, question_en: "What document did William of Orange and Mary II sign in 1688 that made Britain a constitutional monarchy?", question_ru: "Какой документ подписали Вильгельм Оранский и Мария II в 1688 году, сделавший Британию конституционной монархией?", options_en: ["The Bill of Rights", "Magna Carta", "The Act of Union", "The Toleration Act"], options_ru: ["Билль о правах", "Великая хартия вольностей", "Акт об унии", "Акт о веротерпимости"], answer_index: 0, explanation_en: "The Bill of Rights (1688) made Britain a constitutional monarchy.", explanation_ru: "Билль о правах (1688) сделал Британию конституционной монархией." },
+
+{ id: 13, ticket: 7, question_en: "What was the most important constitutional Act passed in 1707?", question_ru: "Какой важнейший конституционный акт был принят в 1707 году?", options_en: ["The Bill of Rights", "The Act of Union between England and Scotland", "The Act of Supremacy", "The Petition of Rights"], options_ru: ["Билль о правах", "Акт об унии между Англией и Шотландией", "Акт о супрематии", "Петиция о правах"], answer_index: 1, explanation_en: "The Act of Union in 1707 united England and Scotland, forming Great Britain.", explanation_ru: "Акт об унии 1707 года объединил Англию и Шотландию, образовав Великобританию." },
+
+{ id: 14, ticket: 8, question_en: "Which two battles did Britain win against Napoleon?", question_ru: "Какие две битвы Британия выиграла у Наполеона?", options_en: ["Trafalgar (1805) and Waterloo (1815)", "Hastings (1066) and Bosworth (1485)", "Somme (1916) and Ypres (1914)", "Marne (1914) and Verdun (1916)"], options_ru: ["Трафальгар (1805) и Ватерлоо (1815)", "Гастингс (1066) и Босворт (1485)", "Сомма (1916) и Ипр (1914)", "Марна (1914) и Верден (1916)"], answer_index: 0, explanation_en: "Admiral Nelson defeated the French-Spanish fleet at Trafalgar, and Wellington defeated Napoleon at Waterloo.", explanation_ru: "Адмирал Нельсон разбил франко-испанский флот при Трафальгаре, а Веллингтон победил Наполеона при Ватерлоо." },
+
+{ id: 15, ticket: 9, question_en: "What was the pretext for the start of World War I in 1914?", question_ru: "Что стало поводом для начала Первой мировой войны в 1914 году?", options_en: ["The invasion of Poland", "The assassination of Franz Ferdinand", "The sinking of the Lusitania", "The Battle of Jutland"], options_ru: ["Вторжение в Польшу", "Убийство Франца Фердинанда", "Потопление «Лузитании»", "Ютландское сражение"], answer_index: 1, explanation_en: "The pretext was the assassination of the heir to the throne of Austria-Hungary.", explanation_ru: "Поводом стало убийство наследника престола Австро-Венгрии." },
+
+{ id: 16, ticket: 10, question_en: "Which document of 1679 states that if there are specific charges, the person must be present in court?", question_ru: "Какой документ 1679 года гласит, что при наличии обвинений человек должен предстать перед судом?", options_en: ["Magna Carta", "The Petition of Rights", "The Habeas Corpus Act", "The Bill of Rights"], options_ru: ["Великая хартия вольностей", "Петиция о правах", "Акт о хабеас корпус", "Билль о правах"], answer_index: 2, explanation_en: "The Habeas Corpus Act protects against unlawful imprisonment.", explanation_ru: "Акт о хабеас корпус защищает от незаконного тюремного заключения." },
+
+{ id: 17, ticket: 11, question_en: "What is the capital of Northern Ireland?", question_ru: "Какова столица Северной Ирландии?", options_en: ["Derry", "Lisburn", "Belfast", "Dublin"], options_ru: ["Дерри", "Лисберн", "Белфаст", "Дублин"], answer_index: 2, explanation_en: "Belfast is the capital of Northern Ireland.", explanation_ru: "Белфаст — столица Северной Ирландии." },
+
+{ id: 18, ticket: 12, question_en: "In what year was the Act of Union between Scotland and England passed?", question_ru: "В каком году был принят Акт об унии между Шотландией и Англией?", options_en: ["1603", "1707", "1801", "1536"], options_ru: ["1603", "1707", "1801", "1536"], answer_index: 1, explanation_en: "The Act of Union was passed in 1707 under Queen Ann.", explanation_ru: "Акт об унии был принят в 1707 году при королеве Анне." },
+
+{ id: 19, ticket: 13, question_en: "What is the national flag of Wales?", question_ru: "Какой национальный флаг Уэльса?", options_en: ["The Saltire", "The Red Dragon", "The Shamrock", "The Union Jack"], options_ru: ["Салтир", "Красный дракон", "Трилистник", "Юнион Джек"], answer_index: 1, explanation_en: "The Red Dragon is the national flag of Wales.", explanation_ru: "Красный дракон — национальный флаг Уэльса." },
+
+{ id: 20, ticket: 14, question_en: "Which sea surrounds the British Isles and keeps the shores from extreme cold?", question_ru: "Какое море омывает Британские острова и защищает побережье от холода?", options_en: ["The North Sea", "The Irish Sea", "The English Channel", "The Atlantic Ocean"], options_ru: ["Северное море", "Ирландское море", "Ла-Манш", "Атлантический океан"], answer_index: 0, explanation_en: "The seas round the British Isles are shallow, and shallow water is warmer.", explanation_ru: "Моря вокруг Британских островов мелководны, а мелкая вода теплее." },
+
+{ id: 21, ticket: 15, question_en: "Who opened the first kindergarten in 1816?", question_ru: "Кто открыл первый детский сад в 1816 году?", options_en: ["Robert Owen", "Jethro Tull", "James Watt", "Charles Dickens"], options_ru: ["Роберт Оуэн", "Джетро Тулл", "Джеймс Уатт", "Чарльз Диккенс"], answer_index: 0, explanation_en: "Robert Owen opened the first kindergarten in 1816.", explanation_ru: "Роберт Оуэн открыл первый детский сад в 1816 году." },
+
+{ id: 22, ticket: 16, question_en: "At what age does compulsory education begin in Britain?", question_ru: "В каком возрасте начинается обязательное образование в Британии?", options_en: ["3", "5", "7", "11"], options_ru: ["3", "5", "7", "11"], answer_index: 1, explanation_en: "Compulsory education begins at 5 when children go to Infant School.", explanation_ru: "Обязательное образование начинается в 5 лет." },
+
+{ id: 23, ticket: 17, question_en: "What exams do students take at the end of Year 11 (age 16) in England?", question_ru: "Какие экзамены сдают ученики в конце 11 класса (16 лет) в Англии?", options_en: ["A-levels", "GCSEs", "SATs", "National 5"], options_ru: ["A-levels", "GCSE", "SAT", "National 5"], answer_index: 1, explanation_en: "At the end of Year 11 children take GCSEs.", explanation_ru: "В конце 11 класса дети сдают GCSE." },
+
+{ id: 24, ticket: 18, question_en: "What is the minimum qualification for working with preschool children in the UK?", question_ru: "Какова минимальная квалификация для работы с дошкольниками в Великобритании?", options_en: ["Early Years Teacher Status", "Early Years Educator", "Bachelor's Degree", "Master's Degree"], options_ru: ["Статус учителя", "Воспитатель раннего возраста", "Степень бакалавра", "Степень магистра"], answer_index: 1, explanation_en: "Early Years Educator is the minimum qualification.", explanation_ru: "Воспитатель раннего возраста — минимальная квалификация." },
+
+{ id: 25, ticket: 19, question_en: "Who is considered the inventor of the historical novel?", question_ru: "Кто считается изобретателем исторического романа?", options_en: ["Charles Dickens", "Sir Walter Scott", "William Shakespeare", "Jane Austen"], options_ru: ["Чарльз Диккенс", "Сэр Вальтер Скотт", "Уильям Шекспир", "Джейн Остин"], answer_index: 1, explanation_en: "Sir Walter Scott is considered the inventor of the historical novel.", explanation_ru: "Сэр Вальтер Скотт считается изобретателем исторического романа." },
+
+{ id: 26, ticket: 20, question_en: "What is the main topic of the short stories that appeared at the end of the 19th century?", question_ru: "Какова главная тема коротких рассказов в конце XIX века?", options_en: ["Historical events", "The complex inner world", "Political conflicts", "Scientific discoveries"], options_ru: ["Исторические события", "Сложный внутренний мир", "Политические конфликты", "Научные открытия"], answer_index: 1, explanation_en: "The main topic became a complex inner world and relationships.", explanation_ru: "Главной темой стал сложный внутренний мир и отношения." },
+
+{ id: 27, ticket: 21, question_en: "In which novel does the artist Charles Strickland sacrifice everything for art?", question_ru: "В каком романе художник Чарльз Стрикленд жертвует всем ради искусства?", options_en: ["The Picture of Dorian Gray", "The Moon and Sixpence", "The Ebony Tower", "Ivanhoe"], options_ru: ["Портрет Дориана Грея", "Луна и грош", "Черная башня", "Айвенго"], answer_index: 1, explanation_en: "In 'The Moon and Sixpence', Strickland abandons his family to pursue art.", explanation_ru: "В «Луне и гроше» Стрикленд бросает семью, чтобы заниматься искусством." },
+
+{ id: 28, ticket: 22, question_en: "Which of these is an adventure novel by Robert Louis Stevenson?", question_ru: "Какой из этих романов является приключенческим романом Р. Л. Стивенсона?", options_en: ["Robinson Crusoe", "Gulliver's Travels", "Treasure Island", "Ivanhoe"], options_ru: ["Робинзон Крузо", "Путешествия Гулливера", "Остров сокровищ", "Айвенго"], answer_index: 2, explanation_en: "Treasure Island by Stevenson features pirates and the development of Jim.", explanation_ru: "«Остров сокровищ» Стивенсона изображает пиратов и развитие Джима." },
+
+{ id: 29, ticket: 23, question_en: "Who wrote 'Alice's Adventures in Wonderland'?", question_ru: "Кто написал «Приключения Алисы в Стране чудес»?", options_en: ["A. A. Milne", "J. M. Barrie", "Lewis Carroll", "J. K. Rowling"], options_ru: ["А. А. Милн", "Дж. М. Барри", "Льюис Кэрролл", "Дж. К. Роулинг"], answer_index: 2, explanation_en: "Lewis Carroll wrote 'Alice's Adventures in Wonderland'.", explanation_ru: "Льюис Кэрролл написал «Приключения Алисы в Стране чудес»." },
+
+{ id: 30, ticket: 24, question_en: "What is a dialect?", question_ru: "Что такое диалект?", options_en: ["A standard form of language", "A non-standard variety of English used locally", "A language outside England", "A written language"], options_ru: ["Стандартная форма языка", "Нестандартная разновидность английского с местными особенностями", "Язык за пределами Англии", "Письменный язык"], answer_index: 1, explanation_en: "Dialects are non-standard varieties of English with local peculiarities.", explanation_ru: "Диалекты — это нестандартные разновидности английского с местными особенностями." },
+
+{ id: 31, ticket: 25, question_en: "In which style do we use phrasal verbs, slang and shortened forms?", question_ru: "В каком стиле мы используем фразовые глаголы, сленг и сокращения?", options_en: ["Bookish style", "Scientific style", "Colloquial style", "Official style"], options_ru: ["Книжный стиль", "Научный стиль", "Разговорный стиль", "Официальный стиль"], answer_index: 2, explanation_en: "The colloquial style is informal communication.", explanation_ru: "Разговорный стиль — это неформальное общение." },
+
+{ id: 32, ticket: 26, question_en: "Which branch of lexicology studies the origin of words?", question_ru: "Какая отрасль лексикологии изучает происхождение слов?", options_en: ["Semasiology", "Etymology", "Phraseology", "Lexicography"], options_ru: ["Семасиология", "Этимология", "Фразеология", "Лексикография"], answer_index: 1, explanation_en: "Etymology studies the origin of words.", explanation_ru: "Этимология изучает происхождение слов." },
+
+{ id: 33, ticket: 27, question_en: "Which English painter is famous for 'Marriage à-la-mode' and 'The Rake's Progress'?", question_ru: "Какой английский художник известен сериями «Модный брак» и «Карьера мота»?", options_en: ["Thomas Gainsborough", "Joshua Reynolds", "William Hogarth", "John Constable"], options_ru: ["Томас Гейнсборо", "Джошуа Рейнольдс", "Уильям Хогарт", "Джон Констебль"], answer_index: 2, explanation_en: "William Hogarth created satirical series to expose vices.", explanation_ru: "Уильям Хогарт создавал сатирические серии, чтобы обличать пороки." },
+
+{ id: 34, ticket: 28, question_en: "Which painter is known for 'Rain, Steam and Speed'?", question_ru: "Какой художник известен картиной «Дождь, пар и скорость»?", options_en: ["John Constable", "William Turner", "Thomas Gainsborough", "Joshua Reynolds"], options_ru: ["Джон Констебль", "Уильям Тёрнер", "Томас Гейнсборо", "Джошуа Рейнольдс"], answer_index: 1, explanation_en: "William Turner conveyed the power of nature and progress.", explanation_ru: "Уильям Тёрнер передавал силу природы и прогресс." }
+
+];
+
+// Состояние игры
+
+let mode = 'menu';
+
+let currentIndex = 0;
+
+let score = 0;
+
+let isRu = false;
+
+let isAnswered = false;
+
+let isFlipped = false;
+
+// DOM Элементы
+
+const menuDiv = document.getElementById('menu');
+
+const gameDiv = document.getElementById('game');
+
+const scoreDisplay = document.getElementById('scoreDisplay');
+
+const langBtn = document.getElementById('langBtn');
+
+const ticketLabel = document.getElementById('ticketLabel');
+
+const questionText = document.getElementById('questionText');
+
+const quizOptions = document.getElementById('quizOptions');
+
+const explanationBox = document.getElementById('explanationBox');
+
+const explanationText = document.getElementById('explanationText');
+
+const flashcardBox = document.getElementById('flashcardBox');
+
+const flashQuestionText = document.getElementById('flashQuestionText');
+
+const flashAnswerText = document.getElementById('flashAnswerText');
+
+const flashHint = document.getElementById('flashHint');
+
+const flashActions = document.getElementById('flashActions');
+
+// Функции
+
+function startGame(selectedMode) {
+
+mode = selectedMode;
+
+currentIndex = 0;
+
+score = 0;
+
+menuDiv.style.display = 'none';
+
+gameDiv.classList.add('active');
+
+updateScore();
+
+renderQuestion();
+
+}
+
+function exitGame() {
+
+mode = 'menu';
+
+gameDiv.classList.remove('active');
+
+menuDiv.style.display = 'flex';
+
+}
+
+function toggleLang() {
+
+isRu = !isRu;
+
+langBtn.innerText = isRu ? 'EN' : 'RU';
+
+if (mode === 'quiz') renderQuestion();
+
+if (mode === 'flashcards') renderFlashcard();
+
+}
+
+function updateScore() {
+
+if (mode === 'quiz') scoreDisplay.innerText = `⭐ Score: ${score}`;
+
+else scoreDisplay.innerText = `✅ Known: ${score}`;
+
+}
+
+function renderQuestion() {
+
+const q = questions[currentIndex];
+
+ticketLabel.innerText = `Ticket #${q.ticket}`;
+
+questionText.innerText = isRu ? q.question_ru : q.question_en;
+
+// Настройка видимости
+
+quizOptions.style.display = 'flex';
+
+flashcardBox.style.display = 'none';
+
+flashActions.classList.remove('active');
+
+explanationBox.style.display = 'none';
+
+isAnswered = false;
+
+// Рендер кнопок
+
+quizOptions.innerHTML = '';
+
+const options = isRu ? q.options_ru : q.options_en;
+
+options.forEach((opt, idx) => {
+
+const btn = document.createElement('button');
+
+btn.className = 'option-btn';
+
+btn.innerText = opt;
+
+btn.onclick = () => handleAnswer(idx, btn);
+
+quizOptions.appendChild(btn);
+
+});
+
+}
+
+function handleAnswer(selectedIdx, btnElement) {
+
+if (isAnswered) return;
+
+isAnswered = true;
+
+const q = questions[currentIndex];
+
+// Подсветка
+
+const allBtns = quizOptions.querySelectorAll('.option-btn');
+
+allBtns.forEach((btn, idx) => {
+
+if (idx === q.answer_index) btn.classList.add('correct');
+
+else if (idx === selectedIdx) btn.classList.add('wrong');
+
+});
+
+// Счет
+
+if (selectedIdx === q.answer_index) score++;
+
+updateScore();
+
+// Объяснение
+
+explanationText.innerText = isRu ? q.explanation_ru : q.explanation_en;
+
+explanationBox.style.display = 'block';
+
+}
+
+function nextQuestion() {
+
+currentIndex = (currentIndex + 1) % questions.length;
+
+renderQuestion();
+
+}
+
+function renderFlashcard() {
+
+const q = questions[currentIndex];
+
+ticketLabel.innerText = `Ticket #${q.ticket}`;
+
+flashQuestionText.innerText = isRu ? q.question_ru : q.question_en;
+
+flashAnswerText.innerText = isRu ? q.explanation_ru : q.explanation_en;
+
+// Настройка видимости
+
+quizOptions.style.display = 'none';
+
+explanationBox.style.display = 'none';
+
+flashcardBox.style.display = 'flex';
+
+flashAnswerText.style.display = 'none';
+
+flashHint.style.display = 'block';
+
+flashActions.classList.remove('active');
+
+isFlipped = false;
+
+}
+
+function revealFlashcard() {
+
+if (isFlipped) return;
+
+isFlipped = true;
+
+flashAnswerText.style.display = 'block';
+
+flashHint.style.display = 'none';
+
+flashActions.classList.add('active');
+
+}
+
+function nextFlashcard(known) {
+
+if (known) score++;
+
+updateScore();
+
+currentIndex = (currentIndex + 1) % questions.length;
+
+renderFlashcard();
+
+}
+
+</script>
+
+</body>
+
+</html>
+
