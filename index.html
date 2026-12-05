@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title> UK History & Culture Exam Prep</title>
+<title> UK Exam Prep</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -34,11 +34,51 @@ background-image: radial-gradient(circle at 10% 20%, rgba(27, 38, 79, 0.8) 0%, t
 
 radial-gradient(circle at 90% 80%, rgba(27, 38, 79, 0.8) 0%, transparent 40%);
 
-color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 20px 16px;
+color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 16px;
 
 }
 
 .app-container { max-width: 700px; width: 100%; }
+
+/* ПРИВЕТСТВИЕ */
+
+.greeting-container {
+
+background: linear-gradient(145deg, #1b264f, #0f1735); border: 1px solid var(--border);
+
+border-radius: 12px; padding: 12px 20px; margin-bottom: 24px;
+
+display: flex; justify-content: space-between; align-items: center;
+
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+
+}
+
+.greeting-text { font-size: 0.95rem; color: var(--text); }
+
+.greeting-text span { color: var(--gold); font-weight: 600; }
+
+.name-setup { display: flex; gap: 10px; width: 100%; align-items: center; }
+
+.name-input {
+
+background: #0d142e; border: 1px solid var(--border); color: var(--text);
+
+padding: 8px 12px; border-radius: 6px; font-family: 'Inter', sans-serif; outline: none; flex-grow: 1;
+
+}
+
+.name-input:focus { border-color: var(--gold); }
+
+.name-btn {
+
+background: var(--gold); color: var(--navy); border: none; padding: 8px 16px;
+
+border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s;
+
+}
+
+.name-btn:hover { background: var(--gold-hover); }
 
 header { text-align: center; margin-bottom: 30px; cursor: pointer; }
 
@@ -68,7 +108,7 @@ border-radius: 16px; padding: 20px; text-align: left; cursor: pointer; color: va
 
 /* ЭКРАНЫ */
 
-.screen { display: none; }
+.screen { display: none; width: 100%; }
 
 .screen.active { display: block; animation: fadeIn 0.3s ease; }
 
@@ -102,7 +142,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 .game-btn h3 { font-size: 0.9rem; font-weight: 500; }
 
-/* ШПАРГАЛКА (УЧЕБНИК) */
+/* ШПАРГАЛКА */
 
 .study-guide { background: var(--card-bg); border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
 
@@ -146,8 +186,6 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 .btn-next { background: var(--gold); color: var(--navy); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
 
-/* КАРТОЧКИ */
-
 .flashcard { background: linear-gradient(145deg, #1b264f, #0f1735); border: 2px dashed var(--border); border-radius: 16px; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; cursor: pointer; margin-bottom: 20px; }
 
 .flash-actions { display: none; gap: 10px; }
@@ -159,8 +197,6 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 .btn-repeat { background: var(--red); color: #ffcdd2; }
 
 .btn-know { background: var(--green); color: #b9f6ca; }
-
-/* СООТНЕСЕНИЕ */
 
 .match-container { display: flex; gap: 10px; margin-bottom: 20px; }
 
@@ -174,8 +210,6 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 .match-item.error { background: var(--red); border-color: var(--red-border); animation: shake 0.3s; }
 
-/* ХРОНОЛОГИЯ */
-
 .chrono-slots { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 
 .chrono-slot { background: #0d142e; border: 1px dashed var(--border); min-height: 50px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.9rem; padding: 10px; text-align: center;}
@@ -187,8 +221,6 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 .chrono-item { background: #1b264f; border: 1px solid var(--border); padding: 12px; border-radius: 8px; text-align: center; cursor: pointer; font-size: 0.9rem; }
 
 .chrono-item:hover { border-color: var(--gold); }
-
-/* ЛИШНЕЕ */
 
 .odd-options { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
@@ -206,11 +238,31 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div class="app-container">
 
+<!-- ПЛАШКА ПРИВЕТСТВИЯ -->
+
+<div id="greetingContainer" class="greeting-container">
+
+<div id="nameSetup" class="name-setup" style="display: none;">
+
+<input type="text" id="userNameInput" class="name-input" placeholder="What shall I call you?" maxlength="15">
+
+<button class="name-btn" onclick="saveName()">Save</button>
+
+</div>
+
+<div id="greetingText" class="greeting-text" style="display: none;">
+
+Good evening, <span id="displayName"></span>!
+
+</div>
+
+</div>
+
 <header onclick="goHome()">
 
-<h1> UK History & Culture</h1>
+<h1> UK Exam Prep</h1>
 
-<p>Exam Prep Game</p>
+<p>Study Game</p>
 
 </header>
 
@@ -218,15 +270,15 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="screenMainMenu" class="screen active menu-grid">
 
-<div class="menu-btn" onclick="openHistoryMenu()"><h2> History</h2><p>Detailed epochs</p></div>
+<div class="menu-btn" onclick="openHistoryMenu()"><h2> History</h2><p>5 Epochs</p></div>
 
-<div class="menu-btn" onclick="selectModule('geography')"><h2>️ Country Studies</h2><p>Monarchy, Ireland, Scotland, Wales</p></div>
+<div class="menu-btn" onclick="openLiteratureMenu()"><h2> Literature</h2><p>5 Genres</p></div>
 
-<div class="menu-btn" onclick="selectModule('education')"><h2> Education</h2><p>Schools, dialects, lexicology</p></div>
+<div class="menu-btn" onclick="selectModule('geography')"><h2>️ Country Studies</h2><p>Monarchy, Geography</p></div>
 
-<div class="menu-btn" onclick="selectModule('literature')"><h2> Literature</h2><p>Scott, Maugham, Carroll, adventure</p></div>
+<div class="menu-btn" onclick="selectModule('education')"><h2> Education</h2><p>Schools, dialects</p></div>
 
-<div class="menu-btn" onclick="selectModule('art')"><h2> Art</h2><p>Hogarth, Gainsborough, Turner</p></div>
+<div class="menu-btn" onclick="selectModule('art')"><h2> Art</h2><p>Painters</p></div>
 
 </div>
 
@@ -234,15 +286,33 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="screenHistoryMenu" class="screen menu-grid">
 
-<div class="menu-btn" onclick="selectModule('hist_1')"><h2>️ Epoch 1: Early Medieval</h2><p>Celts, Romans, Saxons, Normans</p></div>
+<div class="menu-btn" onclick="selectModule('hist_1')"><h2>️ Epoch 1: Early Medieval</h2><p>Celts to Normans</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_2')"><h2>⚔️ Epoch 2: Plantagenets</h2><p>Henry II, Magna Carta, Parliament</p></div>
+<div class="menu-btn" onclick="selectModule('hist_2')"><h2>⚔️ Epoch 2: Plantagenets</h2><p>Magna Carta</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_3')"><h2> Epoch 3: The Tudors</h2><p>Wars of Roses, Henry VIII, Elizabeth</p></div>
+<div class="menu-btn" onclick="selectModule('hist_3')"><h2> Epoch 3: The Tudors</h2><p>Henry VIII, Elizabeth</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_4')"><h2> Epoch 4: The Stuarts</h2><p>Civil War, Cromwell, Revolution</p></div>
+<div class="menu-btn" onclick="selectModule('hist_4')"><h2> Epoch 4: The Stuarts</h2><p>Civil War, Cromwell</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_5')"><h2> Epoch 5: 18th-20th C.</h2><p>Industrial Rev, Napoleon, Wars</p></div>
+<div class="menu-btn" onclick="selectModule('hist_5')"><h2> Epoch 5: 18th-20th C.</h2><p>Wars & Industry</p></div>
+
+<div class="menu-btn" onclick="goHome()" style="text-align: center; grid-column: 1 / -1; border-color: var(--gold);"><h2>← Back</h2></div>
+
+</div>
+
+<!-- 2.5 МЕНЮ ЛИТЕРАТУРЫ -->
+
+<div id="screenLiteratureMenu" class="screen menu-grid">
+
+<div class="menu-btn" onclick="selectModule('lit_1')"><h2> Historical Novel</h2><p>W. Scott (Ivanhoe)</p></div>
+
+<div class="menu-btn" onclick="selectModule('lit_2')"><h2> Short Stories</h2><p>Woolf, Maugham, Bates</p></div>
+
+<div class="menu-btn" onclick="selectModule('lit_3')"><h2> Art & Society</h2><p>Wilde, Maugham, Fowles</p></div>
+
+<div class="menu-btn" onclick="selectModule('lit_4')"><h2>️ Adventure Novels</h2><p>Stevenson, Defoe, Swift</p></div>
+
+<div class="menu-btn" onclick="selectModule('lit_5')"><h2> Childhood</h2><p>Carroll, Milne, Barrie</p></div>
 
 <div class="menu-btn" onclick="goHome()" style="text-align: center; grid-column: 1 / -1; border-color: var(--gold);"><h2>← Back</h2></div>
 
@@ -262,7 +332,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 </div>
 
-<button class="study-btn" onclick="openStudyGuide()"> Read Textbook (Study Guide)</button>
+<button class="study-btn" onclick="openStudyGuide()"> Study Guide</button>
 
 <div class="games-grid">
 
@@ -400,11 +470,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 </div>
 
-<!-- ПОДКЛЮЧАЕМ ФАЙЛ С ДАННЫМИ -->
-
 <script src="data.js"></script>
-
-<!-- ЛОГИКА САЙТА -->
 
 <script>
 
@@ -412,29 +478,155 @@ let isRu = false, currentCat = 'hist_1', currentMode = 'quiz', filteredQuestions
 
 let timerInterval = null, timeLeft = 15;
 
-// Загрузка прогресса
+// --- ЛОГИКА ПРИВЕТСТВИЯ ---
+
+function initGreeting() {
+
+const savedName = localStorage.getItem('userName');
+
+const nameSetup = document.getElementById('nameSetup');
+
+const greetingText = document.getElementById('greetingText');
+
+const displayName = document.getElementById('displayName');
+
+if (savedName) {
+
+nameSetup.style.display = 'none';
+
+greetingText.style.display = 'block';
+
+displayName.innerText = savedName;
+
+// Определяем время суток
+
+const hour = new Date().getHours();
+
+let greeting = "";
+
+if (hour >= 5 && hour < 12) {
+
+greeting = "Good morning, " + savedName + "! Ready for some history?";
+
+} else if (hour >= 12 && hour < 18) {
+
+greeting = "Good afternoon, " + savedName + "! Let's get down to business.";
+
+} else if (hour >= 18 && hour < 23) {
+
+greeting = "Good evening, " + savedName + "! Time for a cuppa and some flashcards?";
+
+} else {
+
+greeting = "Burning the midnight oil, " + savedName + "?";
+
+}
+
+// Вставляем текст в плашку
+
+greetingText.innerHTML = greeting;
+
+} else {
+
+nameSetup.style.display = 'flex';
+
+greetingText.style.display = 'none';
+
+}
+
+}
+
+function saveName() {
+
+const input = document.getElementById('userNameInput');
+
+const name = input.value.trim();
+
+if (name) {
+
+localStorage.setItem('userName', name);
+
+initGreeting();
+
+}
+
+}
+
+// Вызываем при загрузке
+
+initGreeting();
+
+// --- ЛОГИКА САЙТА ---
 
 const savedProgress = JSON.parse(localStorage.getItem('ukQuizProgress')) || {};
 
 const ui = {
 
-main: document.getElementById('screenMainMenu'), histMenu: document.getElementById('screenHistoryMenu'),
+main: document.getElementById('screenMainMenu'),
 
-dash: document.getElementById('screenDashboard'), guide: document.getElementById('screenGuide'), game: document.getElementById('screenGame'),
+histMenu: document.getElementById('screenHistoryMenu'),
 
-dashTitle: document.getElementById('dashTitle'), guideTitle: document.getElementById('guideTitle'), guideContent: document.getElementById('guideContent'),
+litMenu: document.getElementById('screenLiteratureMenu'),
 
-scoreDisp: document.getElementById('scoreDisplay'), langBtn: document.getElementById('langBtn'), timerDisp: document.getElementById('timerDisplay')
+dash: document.getElementById('screenDashboard'),
+
+guide: document.getElementById('screenGuide'),
+
+game: document.getElementById('screenGame'),
+
+dashTitle: document.getElementById('dashTitle'),
+
+guideTitle: document.getElementById('guideTitle'),
+
+guideContent: document.getElementById('guideContent'),
+
+scoreDisp: document.getElementById('scoreDisplay'),
+
+langBtn: document.getElementById('langBtn'),
+
+timerDisp: document.getElementById('timerDisplay'),
+
+greetContainer: document.getElementById('greetingContainer')
 
 };
 
-function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+function showScreen(id) {
+
+document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+
+document.getElementById(id).classList.add('active');
+
+// Скрываем приветствие при входе в игру или чтение
+
+if (id === 'screenGame' || id === 'screenGuide' || id === 'screenDashboard' || id === 'screenHistoryMenu' || id === 'screenLiteratureMenu') {
+
+ui.greetContainer.style.display = 'none';
+
+} else {
+
+ui.greetContainer.style.display = 'flex';
+
+}
+
+window.scrollTo(0,0);
+
+}
 
 function goHome() { showScreen('screenMainMenu'); }
 
 function openHistoryMenu() { showScreen('screenHistoryMenu'); }
 
-function backFromDashboard() { currentCat.startsWith('hist_') ? openHistoryMenu() : goHome(); }
+function openLiteratureMenu() { showScreen('screenLiteratureMenu'); }
+
+function backFromDashboard() {
+
+if (currentCat.startsWith('hist_')) openHistoryMenu();
+
+else if (currentCat.startsWith('lit_')) openLiteratureMenu();
+
+else goHome();
+
+}
 
 function toggleLang() {
 
@@ -452,7 +644,15 @@ function selectModule(cat) {
 
 currentCat = cat; showScreen('screenDashboard');
 
-const titles = { hist_1: "️ Epoch 1", hist_2: "⚔️ Epoch 2", hist_3: " Epoch 3", hist_4: " Epoch 4", hist_5: " Epoch 5", geography: "️ Geography", education: " Education", literature: " Literature", art: " Art" };
+const titles = {
+
+hist_1: "️ Epoch 1", hist_2: "⚔️ Epoch 2", hist_3: " Epoch 3", hist_4: " Epoch 4", hist_5: " Epoch 5",
+
+lit_1: " Historical Novel", lit_2: " Short Stories", lit_3: " Art & Society", lit_4: "️ Adventure", lit_5: " Childhood",
+
+geography: "️ Geography", education: " Education", art: " Art"
+
+};
 
 ui.dashTitle.innerText = titles[cat];
 
@@ -469,8 +669,6 @@ function openStudyGuide() {
 showScreen('screenGuide');
 
 ui.guideTitle.innerText = ui.dashTitle.innerText;
-
-// Загружаем HTML текст из data.js
 
 ui.guideContent.innerHTML = isRu ? studyGuides[currentCat].ru : studyGuides[currentCat].en;
 
@@ -526,7 +724,7 @@ localStorage.setItem('ukQuizProgress', JSON.stringify(savedProgress));
 
 }
 
-// --- ТЕСТ С ТАЙМЕРОМ ---
+// --- ТЕСТ ---
 
 function renderQuestion() {
 
