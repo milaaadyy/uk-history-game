@@ -80,7 +80,7 @@ border-radius: 16px; padding: 20px; text-align: left; cursor: pointer; color: va
 
 background: #2e3a6b; color: var(--text); border: 1px solid var(--gold);
 
-padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-bottom: 16px; font-size: 1rem;
+padding: 12px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-bottom: 16px; font-size: 1rem;
 
 }
 
@@ -102,19 +102,15 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 .game-btn h3 { font-size: 0.9rem; font-weight: 500; }
 
-/* ШПАРГАЛКА */
+/* ШПАРГАЛКА (УЧЕБНИК) */
 
 .study-guide { background: var(--card-bg); border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
 
-.study-guide h2 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 16px; font-size: 1.4rem; }
+.study-guide h3 { font-family: 'Playfair Display', serif; color: var(--gold); margin-top: 24px; margin-bottom: 12px; font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 8px;}
 
-.study-guide p { margin-bottom: 12px; line-height: 1.6; font-size: 0.95rem; color: #d0d6e8;}
+.study-guide h3:first-child { margin-top: 0; }
 
-.study-guide ul { list-style: none; margin-bottom: 12px;}
-
-.study-guide li { margin-bottom: 8px; line-height: 1.5; font-size: 0.95rem; padding-left: 16px; position: relative; color: #d0d6e8;}
-
-.study-guide li::before { content: "•"; color: var(--gold); position: absolute; left: 0; font-size: 1.2rem; }
+.study-guide p { margin-bottom: 16px; line-height: 1.7; font-size: 1rem; color: #e0e5f5; text-align: justify;}
 
 .study-guide strong { color: var(--gold); }
 
@@ -132,11 +128,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 .timer { color: var(--red-border); font-weight: 600; display: none; }
 
-.ticket-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px; }
-
 .question-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1.4; margin-bottom: 20px; }
-
-/* ТЕСТ */
 
 .options { display: flex; flex-direction: column; gap: 10px; }
 
@@ -150,7 +142,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 .explanation { margin-top: 20px; padding: 16px; background: #0d142e; border-left: 4px solid var(--gold); border-radius: 8px; display: none; }
 
-.explanation p { font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px; color: #d0d6e8; }
+.explanation p { font-size: 0.95rem; line-height: 1.5; margin-bottom: 16px; color: #d0d6e8; }
 
 .btn-next { background: var(--gold); color: var(--navy); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
 
@@ -226,11 +218,11 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="screenMainMenu" class="screen active menu-grid">
 
-<div class="menu-btn" onclick="openHistoryMenu()"><h2> History</h2><p>Detailed epochs (5 modules)</p></div>
+<div class="menu-btn" onclick="openHistoryMenu()"><h2> History</h2><p>Detailed epochs</p></div>
 
 <div class="menu-btn" onclick="selectModule('geography')"><h2>️ Country Studies</h2><p>Monarchy, Ireland, Scotland, Wales</p></div>
 
-<div class="menu-btn" onclick="selectModule('education')"><h2> Education & Language</h2><p>Schools, dialects, lexicology</p></div>
+<div class="menu-btn" onclick="selectModule('education')"><h2> Education</h2><p>Schools, dialects, lexicology</p></div>
 
 <div class="menu-btn" onclick="selectModule('literature')"><h2> Literature</h2><p>Scott, Maugham, Carroll, adventure</p></div>
 
@@ -242,15 +234,15 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="screenHistoryMenu" class="screen menu-grid">
 
-<div class="menu-btn" onclick="selectModule('hist_1')"><h2>️ Epoch 1: Early Medieval</h2><p>Tickets 1-2: Celts, Romans, Saxons, Normans</p></div>
+<div class="menu-btn" onclick="selectModule('hist_1')"><h2>️ Epoch 1: Early Medieval</h2><p>Celts, Romans, Saxons, Normans</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_2')"><h2>⚔️ Epoch 2: Plantagenets</h2><p>Ticket 3: Henry II, Magna Carta, Parliament</p></div>
+<div class="menu-btn" onclick="selectModule('hist_2')"><h2>⚔️ Epoch 2: Plantagenets</h2><p>Henry II, Magna Carta, Parliament</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_3')"><h2> Epoch 3: The Tudors</h2><p>Ticket 4: Wars of Roses, Henry VIII, Elizabeth</p></div>
+<div class="menu-btn" onclick="selectModule('hist_3')"><h2> Epoch 3: The Tudors</h2><p>Wars of Roses, Henry VIII, Elizabeth</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_4')"><h2> Epoch 4: The Stuarts</h2><p>Tickets 5-6: Civil War, Cromwell, Revolution</p></div>
+<div class="menu-btn" onclick="selectModule('hist_4')"><h2> Epoch 4: The Stuarts</h2><p>Civil War, Cromwell, Revolution</p></div>
 
-<div class="menu-btn" onclick="selectModule('hist_5')"><h2> Epoch 5: 18th-20th C.</h2><p>Tickets 7-9: Industrial Rev, Napoleon, Wars</p></div>
+<div class="menu-btn" onclick="selectModule('hist_5')"><h2> Epoch 5: 18th-20th C.</h2><p>Industrial Rev, Napoleon, Wars</p></div>
 
 <div class="menu-btn" onclick="goHome()" style="text-align: center; grid-column: 1 / -1; border-color: var(--gold);"><h2>← Back</h2></div>
 
@@ -270,7 +262,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 </div>
 
-<button class="study-btn" onclick="openStudyGuide()"> Study Guide (Read Text)</button>
+<button class="study-btn" onclick="openStudyGuide()"> Read Textbook (Study Guide)</button>
 
 <div class="games-grid">
 
@@ -288,7 +280,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 </div>
 
-<!-- 4. ШПАРГАЛКА -->
+<!-- 4. УЧЕБНИК -->
 
 <div id="screenGuide" class="screen">
 
@@ -321,8 +313,6 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 </div>
 
 <div id="quizContainer">
-
-<p class="ticket-label" id="ticketLabel">Question</p>
 
 <h2 class="question-text" id="questionText">Loading...</h2>
 
@@ -362,7 +352,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="matchContainer" style="display:none;">
 
-<p class="ticket-label" style="text-align: center;">Find matching pairs</p>
+<p style="text-align: center; margin-bottom: 15px; color: var(--text-muted);">Find matching pairs</p>
 
 <div class="match-container">
 
@@ -378,7 +368,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="chronoContainer" style="display:none;">
 
-<p class="ticket-label" style="text-align: center;">Click events in chronological order (oldest to newest)</p>
+<p style="text-align: center; margin-bottom: 15px; color: var(--text-muted);">Click events in chronological order</p>
 
 <div class="chrono-slots" id="chronoSlots"></div>
 
@@ -390,9 +380,7 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 <div id="oddContainer" style="display:none;">
 
-<p class="ticket-label" style="text-align: center;">Find the odd one out</p>
-
-<h2 class="question-text" id="oddQuestion" style="text-align:center;">Which fact doesn't belong here?</h2>
+<p style="text-align: center; margin-bottom: 15px; color: var(--text-muted);">Find the odd one out</p>
 
 <div class="odd-options" id="oddOptions"></div>
 
@@ -412,167 +400,13 @@ border-radius: 12px; text-align: center; cursor: pointer; color: var(--text); tr
 
 </div>
 
+<!-- ПОДКЛЮЧАЕМ ФАЙЛ С ДАННЫМИ -->
+
+<script src="data.js"></script>
+
+<!-- ЛОГИКА САЙТА -->
+
 <script>
-
-// БАЗА ДАННЫХ (Сокращена для экономии места, но содержит всё необходимое)
-
-const studyGuides = {
-
-hist_1: { en: "<p><strong>Epoch 1: Early Medieval</strong></p><ul><li><strong>4000 BC:</strong> First farmers arrive.</li><li><strong>43 AD:</strong> Emperor Claudius invades Britain.</li><li><strong>409 AD:</strong> Romans withdraw.</li><li><strong>5th C:</strong> Angles, Saxons, Jutes settle. Create Witan (council) and shires.</li><li><strong>871:</strong> Alfred the Great stops Danes, creates Danelaw.</li><li><strong>1066:</strong> Battle of Hastings. William the Conqueror wins.</li><li><strong>1086:</strong> Doomsday Book records land ownership.</li></ul>", ru: "<p><strong>Эпоха 1: Раннее Средневековье</strong></p><ul><li><strong>4000 до н.э.:</strong> Первые фермеры.</li><li><strong>43 н.э.:</strong> Клавдий вторгается.</li><li><strong>409 н.э.:</strong> Уход римлян.</li><li><strong>V век:</strong> Англы, саксы, юты. Создают Уитенагемот и графства.</li><li><strong>871:</strong> Альфред Великий останавливает датчан, создает Данелаг.</li><li><strong>1066:</strong> Гастингс. Вильгельм Завоеватель.</li><li><strong>1086:</strong> Книга Страшного суда.</li></ul>" },
-
-hist_2: { en: "<p><strong>Epoch 2: Plantagenets</strong></p><ul><li><strong>1154:</strong> Henry II (reduces barons' power, develops common law).</li><li><strong>1215:</strong> King John signs Magna Carta (limits king's power).</li><li><strong>1295:</strong> Edward I summons Model Parliament (barons, clergy, commons).</li><li><strong>1337-1453:</strong> Hundred Years War (increases Parliament's power).</li></ul>", ru: "<p><strong>Эпоха 2: Плантагенеты</strong></p><ul><li><strong>1154:</strong> Генрих II (снижает власть баронов, общее право).</li><li><strong>1215:</strong> Иоанн подписывает Великую хартию.</li><li><strong>1295:</strong> Эдуард I созывает Образцовый парламент.</li><li><strong>1337-1453:</strong> Столетняя война (усиление парламента).</li></ul>" },
-
-hist_3: { en: "<p><strong>Epoch 3: The Tudors</strong></p><ul><li><strong>1455-1485:</strong> Wars of the Roses.</li><li><strong>1485:</strong> Henry VII wins Bosworth, starts Tudor dynasty.</li><li><strong>1534:</strong> Act of Supremacy (King = Head of Church).</li><li><strong>1558:</strong> Elizabeth I (Anglican Church, balance).</li><li><strong>1587:</strong> Spanish Armada defeated (Francis Drake).</li></ul>", ru: "<p><strong>Эпоха 3: Тюдоры</strong></p><ul><li><strong>1455-1485:</strong> Войны Роз.</li><li><strong>1485:</strong> Генрих VII побеждает при Босворте.</li><li><strong>1534:</strong> Акт о супрематии (Король - глава церкви).</li><li><strong>1558:</strong> Елизавета I (Англиканская церковь).</li><li><strong>1587:</strong> Разгром Армады.</li></ul>" },
-
-hist_4: { en: "<p><strong>Epoch 4: The Stuarts</strong></p><ul><li><strong>1605:</strong> Gunpowder Plot (Guy Fawkes).</li><li><strong>1642-1651:</strong> Civil War (Royalists vs Parliament).</li><li><strong>1653:</strong> Oliver Cromwell becomes Lord Protector.</li><li><strong>1688:</strong> Glorious Revolution. Bill of Rights (Constitutional Monarchy).</li></ul>", ru: "<p><strong>Эпоха 4: Стюарты</strong></p><ul><li><strong>1605:</strong> Пороховой заговор (Гай Фокс).</li><li><strong>1642-1651:</strong> Гражданская война.</li><li><strong>1653:</strong> Оливер Кромвель - Лорд-протектор.</li><li><strong>1688:</strong> Славная революция. Билль о правах.</li></ul>" },
-
-hist_5: { en: "<p><strong>Epoch 5: 18th-20th C.</strong></p><ul><li><strong>1707:</strong> Act of Union (Great Britain).</li><li><strong>1805/1815:</strong> Trafalgar & Waterloo vs Napoleon.</li><li><strong>1914-1918:</strong> WWI.</li><li><strong>1939-1945:</strong> WWII (Churchill, Dunkirk).</li><li><strong>1998:</strong> Good Friday Agreement (Northern Ireland).</li></ul>", ru: "<p><strong>Эпоха 5: XVIII-XX вв.</strong></p><ul><li><strong>1707:</strong> Акт об унии.</li><li><strong>1805/1815:</strong> Трафальгар и Ватерлоо.</li><li><strong>1914-1918:</strong> Первая мировая.</li><li><strong>1939-1945:</strong> Вторая мировая.</li><li><strong>1998:</strong> Соглашение Страстной пятницы.</li></ul>" },
-
-geography: { en: "<ul><li><strong>Monarchy:</strong> Constitutional (Bill of Rights 1688).</li><li><strong>Scotland:</strong> Act of Union 1707. Capital: Edinburgh. Thistle, Saltire.</li><li><strong>Wales:</strong> Act of Union 1536. Capital: Cardiff. Red Dragon, Leek.</li><li><strong>N. Ireland:</strong> Capital: Belfast. The Troubles (1998 Agreement).</li><li><strong>Geography:</strong> Shallow seas = warm climate. North Sea has oil.</li></ul>", ru: "<ul><li><strong>Монархия:</strong> Конституционная (Билль о правах 1688).</li><li><strong>Шотландия:</strong> Акт 1707. Столица: Эдинбург. Чертополох, Салтир.</li><li><strong>Уэльс:</strong> Акт 1536. Столица: Кардифф. Красный дракон.</li><li><strong>Сев. Ирландия:</strong> Столица: Белфаст. Соглашение 1998.</li><li><strong>География:</strong> Мелкие моря = теплый климат. Нефть в Северном море.</li></ul>" },
-
-education: { en: "<ul><li><strong>Early Years:</strong> First kindergarten (Robert Owen 1816). Compulsory from age 5.</li><li><strong>GCSEs:</strong> Age 16. A-levels at 18.</li><li><strong>Dialects:</strong> Non-standard varieties (e.g., Scottish 'ken').</li><li><strong>Lexicology:</strong> Etymology (origin), Semasiology (meaning).</li></ul>", ru: "<ul><li><strong>Дошкольное:</strong> Первый детсад (Р. Оуэн 1816). Обязательно с 5 лет.</li><li><strong>GCSE:</strong> В 16 лет. A-levels в 18.</li><li><strong>Диалекты:</strong> Нестандартные формы (шотл. 'ken').</li><li><strong>Лексикология:</strong> Этимология (происхождение), Семасиология (значение).</li></ul>" },
-
-literature: { en: "<ul><li><strong>Historical Novel:</strong> Sir Walter Scott ('Ivanhoe').</li><li><strong>Short Stories:</strong> Inner world (Virginia Woolf, Maugham).</li><li><strong>Adventure:</strong> Stevenson ('Treasure Island'), Defoe, Swift.</li><li><strong>Childhood:</strong> Carroll ('Alice'), Milne ('Winnie'), Barrie ('Peter Pan').</li></ul>", ru: "<ul><li><strong>Исторический роман:</strong> Вальтер Скотт («Айвенго»).</li><li><strong>Рассказы:</strong> Внутренний мир (В. Вулф, Моэм).</li><li><strong>Приключения:</strong> Стивенсон, Дефо, Свифт.</li><li><strong>Детство:</strong> Кэрролл («Алиса»), Милн, Барри.</li></ul>" },
-
-art: { en: "<ul><li><strong>Hogarth (18th):</strong> Satirical ('Marriage à-la-mode').</li><li><strong>Gainsborough (18th):</strong> Portraits + landscapes.</li><li><strong>Turner (19th):</strong> Light, nature ('Rain, Steam, Speed').</li><li><strong>Constable (19th):</strong> Countryside ('The Hay Wain').</li></ul>", ru: "<ul><li><strong>Хогарт (XVIII):</strong> Сатира («Модный брак»).</li><li><strong>Гейнсборо (XVIII):</strong> Портреты + пейзажи.</li><li><strong>Тёрнер (XIX):</strong> Свет, природа («Дождь, пар, скорость»).</li><li><strong>Констебль (XIX):</strong> Деревня («Телега для сена»).</li></ul>" }
-
-};
-
-const questions = [
-
-{ id: 101, cat: "hist_1", q_en: "Who brought metalworking to Britain about 2000 BC?", q_ru: "Кто принес металлообработку в Британию около 2000 г. до н.э.?", opts_en: ["The Celts", "People from Holland", "Julius Caesar", "The Vikings"], opts_ru: ["Кельты", "Люди из Голландии", "Юлий Цезарь", "Викинги"], ans: 1, exp_en: "People from Holland and the Rhineland brought metalworking.", exp_ru: "Люди из Голландии и Рейнской области принесли металлообработку." },
-
-{ id: 102, cat: "hist_1", q_en: "Which Roman Emperor invaded Britain in 43 AD?", q_ru: "Какой римский император вторгся в Британию в 43 г. н.э.?", opts_en: ["Julius Caesar", "Hadrian", "Claudius", "Constantine"], opts_ru: ["Юлий Цезарь", "Адриан", "Клавдий", "Константин"], ans: 2, exp_en: "Emperor Claudius managed to invade in 43 AD.", exp_ru: "Император Клавдий смог вторгнуться в 43 г. н.э." },
-
-{ id: 103, cat: "hist_1", q_en: "What was the Witan?", q_ru: "Что такое Уитенагемот (Witan)?", opts_en: ["A Roman wall", "The king's council", "A Viking ship", "A farming tool"], opts_ru: ["Римская стена", "Совет короля", "Корабль викингов", "Сельхоз инструмент"], ans: 1, exp_en: "The Saxons created the king's council called the Witan.", exp_ru: "Саксы создали королевский совет под названием Уитенагемот." },
-
-{ id: 104, cat: "hist_1", q_en: "Who stopped the Danes in 871 and created the 'Danelaw'?", q_ru: "Кто остановил датчан в 871 году и создал «Данелаг»?", opts_en: ["Ethelred", "Alfred the Great", "Edward", "Egbert"], opts_ru: ["Этельред", "Альфред Великий", "Эдуард", "Эгберт"], ans: 1, exp_en: "Alfred the Great stopped the Danes.", exp_ru: "Альфред Великий остановил датчан." },
-
-{ id: 105, cat: "hist_1", q_en: "What was the purpose of the Doomsday Book (1086)?", q_ru: "Какова была цель Книги Страшного суда (1086)?", opts_en: ["Church prayers", "Land ownership and value", "List of soldiers", "Laws"], opts_ru: ["Молитвы", "Землевладение и стоимость", "Список солдат", "Законы"], ans: 1, exp_en: "William wanted to know who owned land and its value.", exp_ru: "Вильгельм хотел знать, кому принадлежит земля и её стоимость." },
-
-{ id: 201, cat: "hist_2", q_en: "Which king was forced to sign the Magna Carta in 1215?", q_ru: "Какой король подписал Великую хартию в 1215 году?", opts_en: ["Henry II", "Richard", "John Lackland", "Edward I"], opts_ru: ["Генрих II", "Ричард", "Иоанн Безземельный", "Эдуард I"], ans: 2, exp_en: "King John (Lackland) was forced by the barons.", exp_ru: "Короля Иоанна заставили бароны." },
-
-{ id: 202, cat: "hist_2", q_en: "What did Henry II demand from lords instead of military service?", q_ru: "Что Генрих II требовал от лордов вместо службы?", opts_en: ["Land", "Money", "Horses", "Ships"], opts_ru: ["Землю", "Деньги", "Лошадей", "Корабли"], ans: 1, exp_en: "He demanded money to hire mercenaries.", exp_ru: "Он требовал деньги для наемников." },
-
-{ id: 203, cat: "hist_2", q_en: "In what year did Edward I summon the Model Parliament?", q_ru: "В каком году Эдуард I созвал Образцовый парламент?", opts_en: ["1215", "1265", "1295", "1337"], opts_ru: ["1215", "1265", "1295", "1337"], ans: 2, exp_en: "The Model Parliament was in 1295.", exp_ru: "Образцовый парламент был в 1295 году." },
-
-{ id: 301, cat: "hist_3", q_en: "What does the 'Act of Supremacy' (1534) state?", q_ru: "Что гласит «Акт о супрематии» (1534)?", opts_en: ["King is head of Church", "Parliament rules", "Pope rules", "Only Catholics"], opts_ru: ["Король - глава Церкви", "Парламент правит", "Папа правит", "Только католики"], ans: 0, exp_en: "It declared the king supreme head of the Church.", exp_ru: "Он объявил короля главой Церкви." },
-
-{ id: 302, cat: "hist_3", q_en: "Who was known as 'Bloody Mary'?", q_ru: "Кого называли «Кровавой Мэри»?", opts_en: ["Mary Queen of Scots", "Mary I", "Elizabeth I", "Mary II"], opts_ru: ["Мария Шотландская", "Мария I", "Елизавета I", "Мария II"], ans: 1, exp_en: "Mary I burnt Protestants.", exp_ru: "Мария I сжигала протестантов." },
-
-{ id: 303, cat: "hist_3", q_en: "Who defeated the Spanish Armada in 1587?", q_ru: "Кто разбил Испанскую армаду в 1587?", opts_en: ["Cromwell", "Francis Drake", "Walter Raleigh", "Shakespeare"], opts_ru: ["Кромвель", "Фрэнсис Дрейк", "Уолтер Рэли", "Шекспир"], ans: 1, exp_en: "Francis Drake defeated the Armada.", exp_ru: "Фрэнсис Дрейк разбил Армаду." },
-
-{ id: 401, cat: "hist_4", q_en: "What happened in 1605?", q_ru: "Что произошло в 1605 году?", opts_en: ["Civil War", "Gunpowder Plot", "Restoration", "Glorious Revolution"], opts_ru: ["Гражданская война", "Пороховой заговор", "Реставрация", "Славная революция"], ans: 1, exp_en: "Guy Fawkes tried to blow up James I.", exp_ru: "Гай Фокс пытался взорвать Якова I." },
-
-{ id: 402, cat: "hist_4", q_en: "Which document (1679) protects against unlawful imprisonment?", q_ru: "Какой документ (1679) защищает от незаконного заключения?", opts_en: ["Magna Carta", "Bill of Rights", "Habeas Corpus Act", "Petition of Rights"], opts_ru: ["Великая хартия", "Билль о правах", "Хабеас корпус", "Петиция о правах"], ans: 2, exp_en: "The Habeas Corpus Act.", exp_ru: "Акт о хабеас корпус." },
-
-{ id: 403, cat: "hist_4", q_en: "Who became Lord Protector after the Civil War?", q_ru: "Кто стал Лордом-протектором после Гражданской войны?", opts_en: ["Charles II", "Oliver Cromwell", "William", "James II"], opts_ru: ["Карл II", "Оливер Кромвель", "Вильгельм", "Яков II"], ans: 1, exp_en: "Oliver Cromwell in 1653.", exp_ru: "Оливер Кромвель в 1653 году." },
-
-{ id: 404, cat: "hist_4", q_en: "What did the Bill of Rights (1688) achieve?", q_ru: "Чего добился Билль о правах (1688)?", opts_en: ["Constitutional monarchy", "Executed King", "Civil War", "Created Church"], opts_ru: ["Конституционная монархия", "Казнь короля", "Война", "Создание церкви"], ans: 0, exp_en: "It made Britain a constitutional monarchy.", exp_ru: "Он сделал Британию конституционной монархией." },
-
-{ id: 501, cat: "hist_5", q_en: "Which Act in 1707 united England and Scotland?", q_ru: "Какой акт 1707 года объединил Англию и Шотландию?", opts_en: ["Supremacy", "Union", "Bill of Rights", "Petition"], opts_ru: ["О супрематии", "Об унии", "Билль о правах", "Петиция"], ans: 1, exp_en: "The Act of Union in 1707.", exp_ru: "Акт об унии 1707 года." },
-
-{ id: 502, cat: "hist_5", q_en: "Which two battles did Britain win against Napoleon?", q_ru: "Какие две битвы Британия выиграла у Наполеона?", opts_en: ["Trafalgar & Waterloo", "Hastings & Bosworth", "Somme & Ypres", "Marne & Verdun"], opts_ru: ["Трафальгар и Ватерлоо", "Гастингс и Босворт", "Сомма и Ипр", "Марна и Верден"], ans: 0, exp_en: "Nelson at Trafalgar, Wellington at Waterloo.", exp_ru: "Нельсон при Трафальгаре, Веллингтон при Ватерлоо." },
-
-{ id: 503, cat: "hist_5", q_en: "What was the pretext for WWI?", q_ru: "Что стало поводом для Первой мировой?", opts_en: ["Invasion of Poland", "Assassination of Franz Ferdinand", "Sinking of Lusitania", "Versailles"], opts_ru: ["Вторжение в Польшу", "Убийство Франца Фердинанда", "Потопление Лузитании", "Версаль"], ans: 1, exp_en: "Assassination of Archduke Franz Ferdinand.", exp_ru: "Убийство эрцгерцога Франца Фердинанда." },
-
-{ id: 504, cat: "hist_5", q_en: "In what year was the Good Friday Agreement signed?", q_ru: "В каком году подписано Соглашение Страстной пятницы?", opts_en: ["1973", "1988", "1993", "1998"], opts_ru: ["1973", "1988", "1993", "1998"], ans: 3, exp_en: "Signed in 1998, ending The Troubles.", exp_ru: "Подписано в 1998, завершив Смуту." },
-
-{ id: 601, cat: "geography", q_en: "What is the capital of Northern Ireland?", q_ru: "Столица Северной Ирландии?", opts_en: ["Derry", "Lisburn", "Belfast", "Dublin"], opts_ru: ["Дерри", "Лисберн", "Белфаст", "Дублин"], ans: 2, exp_en: "Belfast.", exp_ru: "Белфаст." },
-
-{ id: 602, cat: "geography", q_en: "What is the national flag of Wales?", q_ru: "Флаг Уэльса?", opts_en: ["Saltire", "Red Dragon", "Shamrock", "Union Jack"], opts_ru: ["Салтир", "Красный дракон", "Трилистник", "Юнион Джек"], ans: 1, exp_en: "The Red Dragon.", exp_ru: "Красный дракон." },
-
-{ id: 603, cat: "geography", q_en: "Which Act united England and Scotland in 1707?", q_ru: "Какой акт объединил Англию и Шотландию в 1707?", opts_en: ["Supremacy", "Union", "Bill of Rights", "Habeas Corpus"], opts_ru: ["О супрематии", "Об унии", "Билль о правах", "Хабеас корпус"], ans: 1, exp_en: "Act of Union.", exp_ru: "Акт об унии." },
-
-{ id: 701, cat: "education", q_en: "At what age does compulsory education begin?", q_ru: "С какого возраста начинается обязательное образование?", opts_en: ["3", "5", "7", "11"], opts_ru: ["3", "5", "7", "11"], ans: 1, exp_en: "At 5 (Infant School).", exp_ru: "В 5 лет." },
-
-{ id: 702, cat: "education", q_en: "What exams are taken at age 16?", q_ru: "Какие экзамены сдают в 16 лет?", opts_en: ["A-levels", "GCSEs", "SATs", "National 5"], opts_ru: ["A-levels", "GCSE", "SAT", "National 5"], ans: 1, exp_en: "GCSEs.", exp_ru: "GCSE." },
-
-{ id: 703, cat: "education", q_en: "Who opened the first kindergarten in 1816?", q_ru: "Кто открыл первый детсад в 1816?", opts_en: ["Robert Owen", "James Watt", "Jethro Tull", "Dickens"], opts_ru: ["Роберт Оуэн", "Джеймс Уатт", "Джетро Тулл", "Диккенс"], ans: 0, exp_en: "Robert Owen.", exp_ru: "Роберт Оуэн." },
-
-{ id: 801, cat: "literature", q_en: "Who invented the historical novel?", q_ru: "Кто изобрел исторический роман?", opts_en: ["Dickens", "Walter Scott", "Shakespeare", "Austen"], opts_ru: ["Диккенс", "Вальтер Скотт", "Шекспир", "Остин"], ans: 1, exp_en: "Sir Walter Scott.", exp_ru: "Сэр Вальтер Скотт." },
-
-{ id: 802, cat: "literature", q_en: "Who wrote 'Alice's Adventures in Wonderland'?", q_ru: "Кто написал «Алису в Стране чудес»?", opts_en: ["Milne", "Barrie", "Lewis Carroll", "Rowling"], opts_ru: ["Милн", "Барри", "Льюис Кэрролл", "Роулинг"], ans: 2, exp_en: "Lewis Carroll.", exp_ru: "Льюис Кэрролл." },
-
-{ id: 803, cat: "literature", q_en: "Who wrote 'Treasure Island'?", q_ru: "Кто написал «Остров сокровищ»?", opts_en: ["Defoe", "Swift", "Stevenson", "Maugham"], opts_ru: ["Дефо", "Свифт", "Стивенсон", "Моэм"], ans: 2, exp_en: "R.L. Stevenson.", exp_ru: "Р.Л. Стивенсон." },
-
-{ id: 901, cat: "art", q_en: "Who painted 'Marriage à-la-mode'?", q_ru: "Кто написал «Модный брак»?", opts_en: ["Gainsborough", "Reynolds", "Hogarth", "Constable"], opts_ru: ["Гейнсборо", "Рейнольдс", "Хогарт", "Констебль"], ans: 2, exp_en: "William Hogarth.", exp_ru: "Уильям Хогарт." },
-
-{ id: 902, cat: "art", q_en: "Who painted 'Rain, Steam and Speed'?", q_ru: "Кто написал «Дождь, пар и скорость»?", opts_en: ["Constable", "Turner", "Gainsborough", "Reynolds"], opts_ru: ["Констебль", "Тёрнер", "Гейнсборо", "Рейнольдс"], ans: 1, exp_en: "William Turner.", exp_ru: "Уильям Тёрнер." }
-
-];
-
-const matchData = [
-
-{ cat: "hist_1", l_en: "Hastings Battle", l_ru: "Битва при Гастингсе", r_en: "1066", r_ru: "1066" },
-
-{ cat: "hist_1", l_en: "Doomsday Book", l_ru: "Книга Страшного суда", r_en: "1086", r_ru: "1086" },
-
-{ cat: "hist_2", l_en: "Magna Carta", l_ru: "Великая хартия", r_en: "1215", r_ru: "1215" },
-
-{ cat: "hist_2", l_en: "Model Parliament", l_ru: "Образцовый парламент", r_en: "1295", r_ru: "1295" },
-
-{ cat: "hist_3", l_en: "Act of Supremacy", l_ru: "Акт о супрематии", r_en: "1534", r_ru: "1534" },
-
-{ cat: "hist_3", l_en: "Spanish Armada", l_ru: "Испанская армада", r_en: "1587", r_ru: "1587" },
-
-{ cat: "hist_4", l_en: "Gunpowder Plot", l_ru: "Пороховой заговор", r_en: "1605", r_ru: "1605" },
-
-{ cat: "hist_4", l_en: "Glorious Revolution", l_ru: "Славная революция", r_en: "1688", r_ru: "1688" },
-
-{ cat: "hist_5", l_en: "Act of Union", l_ru: "Акт об унии", r_en: "1707", r_ru: "1707" },
-
-{ cat: "geography", l_en: "Wales Capital", l_ru: "Столица Уэльса", r_en: "Cardiff", r_ru: "Кардифф" },
-
-{ cat: "geography", l_en: "Scotland Flag", l_ru: "Флаг Шотландии", r_en: "Saltire", r_ru: "Салтир" },
-
-{ cat: "education", l_en: "Robert Owen", l_ru: "Роберт Оуэн", r_en: "Kindergarten", r_ru: "Детский сад" },
-
-{ cat: "literature", l_en: "Walter Scott", l_ru: "Вальтер Скотт", r_en: "Ivanhoe", r_ru: "Айвенго" },
-
-{ cat: "art", l_en: "Hogarth", l_ru: "Хогарт", r_en: "Satire", r_ru: "Сатира" }
-
-];
-
-const chronoData = [
-
-{ cat: "hist_1", e_en: "Romans leave", e_ru: "Уход римлян", year: 409 },
-
-{ cat: "hist_1", e_en: "Battle of Hastings", e_ru: "Битва при Гастингсе", year: 1066 },
-
-{ cat: "hist_1", e_en: "Doomsday Book", e_ru: "Книга Страшного суда", year: 1086 },
-
-{ cat: "hist_2", e_en: "Magna Carta", e_ru: "Великая хартия", year: 1215 },
-
-{ cat: "hist_2", e_en: "Model Parliament", e_ru: "Образцовый парламент", year: 1295 },
-
-{ cat: "hist_3", e_en: "Act of Supremacy", e_ru: "Акт о супрематии", year: 1534 },
-
-{ cat: "hist_3", e_en: "Spanish Armada", e_ru: "Испанская армада", year: 1587 },
-
-{ cat: "hist_4", e_en: "Gunpowder Plot", e_ru: "Пороховой заговор", year: 1605 },
-
-{ cat: "hist_4", e_en: "Glorious Revolution", e_ru: "Славная революция", year: 1688 },
-
-{ cat: "hist_5", e_en: "Act of Union", e_ru: "Акт об унии", year: 1707 },
-
-{ cat: "hist_5", e_en: "Trafalgar", e_ru: "Трафальгар", year: 1805 },
-
-{ cat: "hist_5", e_en: "WWI starts", e_ru: "Начало ПМВ", year: 1914 }
-
-];
-
-const oddData = [
-
-{ cat: "hist_1", opts_en: ["Julius Caesar", "Claudius", "Hadrian", "Alfred the Great"], opts_ru: ["Юлий Цезарь", "Клавдий", "Адриан", "Альфред Великий"], ans: 3, exp_en: "Alfred was Saxon, others were Roman.", exp_ru: "Альфред — сакс, остальные — римляне." },
-
-{ cat: "hist_3", opts_en: ["Henry VIII", "Elizabeth I", "Victoria", "Mary I"], opts_ru: ["Генрих VIII", "Елизавета I", "Виктория", "Мария I"], ans: 2, exp_en: "Victoria was Hanover, others Tudors.", exp_ru: "Виктория — Ганноверы, остальные — Тюдоры." },
-
-{ cat: "art", opts_en: ["Hogarth", "Gainsborough", "Turner", "Walter Scott"], opts_ru: ["Хогарт", "Гейнсборо", "Тёрнер", "Вальтер Скотт"], ans: 3, exp_en: "Scott is a writer, others painters.", exp_ru: "Скотт — писатель, остальные — художники." }
-
-];
-
-// ЛОГИКА
 
 let isRu = false, currentCat = 'hist_1', currentMode = 'quiz', filteredQuestions = [], currentIndex = 0, score = 0;
 
@@ -602,7 +436,17 @@ function openHistoryMenu() { showScreen('screenHistoryMenu'); }
 
 function backFromDashboard() { currentCat.startsWith('hist_') ? openHistoryMenu() : goHome(); }
 
-function toggleLang() { isRu = !isRu; ui.langBtn.innerText = isRu ? 'EN' : 'RU'; if (ui.dash.classList.contains('active')) selectModule(currentCat); if (ui.guide.classList.contains('active')) openStudyGuide(); if (ui.game.classList.contains('active')) startMode(currentMode); }
+function toggleLang() {
+
+isRu = !isRu; ui.langBtn.innerText = isRu ? 'EN' : 'RU';
+
+if (ui.dash.classList.contains('active')) selectModule(currentCat);
+
+if (ui.guide.classList.contains('active')) openStudyGuide();
+
+if (ui.game.classList.contains('active')) startMode(currentMode);
+
+}
 
 function selectModule(cat) {
 
@@ -614,13 +458,23 @@ ui.dashTitle.innerText = titles[cat];
 
 filteredQuestions = questions.filter(q => q.cat === cat);
 
-score = savedProgress[cat] || 0; // Загружаем сохраненный счет
+score = savedProgress[cat] || 0;
 
 updateScore();
 
 }
 
-function openStudyGuide() { showScreen('screenGuide'); ui.guideTitle.innerText = ui.dashTitle.innerText; ui.guideContent.innerHTML = isRu ? studyGuides[currentCat].ru : studyGuides[currentCat].en; }
+function openStudyGuide() {
+
+showScreen('screenGuide');
+
+ui.guideTitle.innerText = ui.dashTitle.innerText;
+
+// Загружаем HTML текст из data.js
+
+ui.guideContent.innerHTML = isRu ? studyGuides[currentCat].ru : studyGuides[currentCat].en;
+
+}
 
 function closeStudyGuide() { showScreen('screenDashboard'); }
 
@@ -666,8 +520,6 @@ else if (currentMode === 'quiz' || currentMode === 'flashcards') ui.scoreDisp.in
 
 else ui.scoreDisp.innerText = ` Wins: ${score}`;
 
-// Сохраняем прогресс
-
 savedProgress[currentCat] = score;
 
 localStorage.setItem('ukQuizProgress', JSON.stringify(savedProgress));
@@ -682,8 +534,6 @@ if(filteredQuestions.length === 0) return;
 
 const q = filteredQuestions[currentIndex % filteredQuestions.length];
 
-document.getElementById('ticketLabel').innerText = `Question`;
-
 document.getElementById('questionText').innerText = isRu ? q.q_ru : q.q_en;
 
 document.getElementById('explanationBox').style.display = 'none';
@@ -693,8 +543,6 @@ const optsDiv = document.getElementById('quizOptions');
 optsDiv.innerHTML = '';
 
 const opts = isRu ? q.opts_ru : q.opts_en;
-
-// ТАЙМЕР
 
 clearInterval(timerInterval);
 
@@ -734,7 +582,7 @@ btn.innerText = opt;
 
 btn.onclick = () => {
 
-if (document.querySelector('.option-btn.correct') || document.querySelector('.option-btn.wrong')) return; // Уже отвечено
+if (document.querySelector('.option-btn.correct') || document.querySelector('.option-btn.wrong')) return;
 
 clearInterval(timerInterval);
 
